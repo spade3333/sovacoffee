@@ -1,149 +1,188 @@
 import { Container, Row, Col } from "react-bootstrap";
 
 function Footer() {
+  const colors = {
+    bg: "#3E2723", // coffee dark brown
+    primary: "#ffffff",
+    soft: "#efebe9",
+    muted: "#d7ccc8",
+  };
+
+  const iconStyle = {
+    color: colors.primary,
+    fontSize: "1.4rem",
+    transition: "all 0.25s ease",
+  };
+
   return (
     <footer
       style={{
-        backgroundColor: "#1b5e20",
-        color: "#ffffff",
-        paddingTop: "3.5rem",
-        paddingBottom: "2rem",
+        backgroundColor: colors.bg,
+        color: colors.primary,
+        padding: "4rem 1rem 2rem",
         fontFamily: "'Playfair Display', serif",
       }}
     >
       <Container>
-        <Row className="gy-4">
-          {/* DESKRIPSI */}
-          <Col md={4} className="text-center text-md-start">
-            <h5 style={{ fontWeight: 600, marginBottom: "0.75rem" }}>
-              Tentang Kami
+        <Row className="gy-4 text-center text-md-start">
+          {/* ABOUT */}
+          <Col md={4}>
+            <h5
+              style={{
+                fontWeight: 600,
+                marginBottom: "0.9rem",
+                letterSpacing: "0.6px",
+              }}
+            >
+              About Us
             </h5>
+
             <p
               style={{
                 fontSize: "0.85rem",
-                color: "#e8f5e9",
-                lineHeight: "1.6",
+                color: colors.soft,
+                lineHeight: "1.7",
+                maxWidth: "340px",
+                margin: "0 auto",
               }}
             >
-              Amanah Tani menyediakan obat pertanian berkualitas dan bibit pack
-              unggulan untuk membantu petani mendapatkan hasil panen yang sehat,
-              kuat, dan maksimal.
+              <strong>Sova Coffee</strong> menghadirkan biji kopi pilihan dengan
+              proses terbaik untuk menghasilkan rasa yang seimbang, aroma
+              autentik, dan kualitas yang konsisten. Cocok dinikmati setiap
+              waktu, dari santai hingga produktif.
             </p>
           </Col>
 
-          {/* HUBUNGI KAMI */}
-          <Col md={4} className="text-center">
-            <h5 style={{ fontWeight: 600, marginBottom: "0.75rem" }}>
-              Hubungi Kami
+          {/* CONTACT */}
+          <Col md={4}>
+            <h5
+              style={{
+                fontWeight: 600,
+                marginBottom: "0.9rem",
+                letterSpacing: "0.6px",
+              }}
+            >
+              Visit & Contact
             </h5>
 
             <p
               style={{
                 fontSize: "0.8rem",
-                color: "#e8f5e9",
-                marginBottom: "0.3rem",
+                color: colors.soft,
+                marginBottom: "0.25rem",
               }}
             >
-              🕒 Jam Operasional
+              Jam Operasional
             </p>
             <p
               style={{
                 fontSize: "0.8rem",
-                color: "#c8e6c9",
-                marginBottom: "1rem",
+                color: colors.muted,
+                marginBottom: "1.2rem",
               }}
             >
-              Setiap Hari • 06.00 – 18.00
+              Setiap Hari • 08.00 – 22.00
             </p>
 
-            {/* Media Sosial */}
-            <div className="d-flex justify-content-center gap-3">
-              <a
-                href="https://www.tiktok.com/@ardiyanto30"
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{
-                  color: "#ffffff",
-                  fontSize: "1.5rem",
-                  transition: "transform 0.2s",
-                }}
-                className="d-flex align-items-center justify-content-center"
-              >
-                <i className="bi bi-tiktok"></i>
-              </a>
-              <a
-                href="https://www.instagram.com/amanah.tani_id1"
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{
-                  color: "#ffffff",
-                  fontSize: "1.5rem",
-                  transition: "transform 0.2s",
-                }}
-              >
-                <i className="bi bi-instagram"></i>
-              </a>
-              <a
-                href="https://wa.me/6288983943409"
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{
-                  color: "#ffffff",
-                  fontSize: "1.5rem",
-                  transition: "transform 0.2s",
-                }}
-              >
-                <i className="bi bi-whatsapp"></i>
-              </a>
+            {/* SOCIAL ICON */}
+            <div className="d-flex justify-content-center gap-4">
+              {[
+                {
+                  icon: "bi-tiktok",
+                  url: "https://www.tiktok.com/@sovacoffee",
+                },
+                {
+                  icon: "bi-instagram",
+                  url: "https://www.instagram.com/sovacoffee",
+                },
+                {
+                  icon: "bi-whatsapp",
+                  url: "https://wa.me/628",
+                },
+              ].map((item, index) => (
+                <a
+                  key={index}
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={iconStyle}
+                  onMouseOver={(e) =>
+                    (e.currentTarget.style.transform = "translateY(-4px)")
+                  }
+                  onMouseOut={(e) =>
+                    (e.currentTarget.style.transform = "translateY(0)")
+                  }
+                >
+                  <i className={`bi ${item.icon}`}></i>
+                </a>
+              ))}
             </div>
           </Col>
 
-          {/* LOKASI */}
-          <Col md={4} className="text-center text-md-end">
-            <h5 style={{ fontWeight: 600, marginBottom: "0.75rem" }}>
-              Lokasi Kami
+          {/* LOCATION */}
+          <Col md={4} className="text-md-end">
+            <h5
+              style={{
+                fontWeight: 600,
+                marginBottom: "0.9rem",
+                letterSpacing: "0.6px",
+              }}
+            >
+              Our Location
             </h5>
 
             <p
               style={{
                 fontSize: "0.8rem",
-                color: "#e8f5e9",
-                marginBottom: "0.5rem",
+                color: colors.soft,
+                lineHeight: "1.6",
+                marginBottom: "0.8rem",
               }}
             >
-              MWH7+R39, Kebumen Lor, Bumirejo, Kec. Mojotengah, Kabupaten
-              Wonosobo, Jawa Tengah 56351, Indonesia
+              Wonosobo, Jawa Tengah
+              <br />
+              Indonesia
             </p>
 
             <div
               style={{
-                borderRadius: "12px",
+                borderRadius: "14px",
                 overflow: "hidden",
-                boxShadow: "0 6px 18px rgba(0,0,0,0.25)",
+                boxShadow: "0 8px 24px rgba(0,0,0,0.35)",
+                maxWidth: "360px",
+                margin: "0 auto",
               }}
             >
               <iframe
-                title="Google Maps Amanah Tani"
-                src="https://www.google.com/maps?q=Toko%20pertanian%20Amanah%20Tani,-7.3204545974731445,109.9127197265625&hl=en&z=17&output=embed"
+                title="Google Maps Sova Coffee"
+                src="https://www.google.com/maps?q=coffee%20shop%20wonosobo&output=embed"
                 width="100%"
-                height="160"
+                height="170"
                 style={{ border: 0 }}
                 loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
               ></iframe>
             </div>
           </Col>
         </Row>
 
+        {/* DIVIDER */}
+        <hr
+          style={{
+            borderColor: "rgba(255,255,255,0.18)",
+            margin: "2.5rem 0 1.5rem",
+          }}
+        />
+
         {/* COPYRIGHT */}
         <div
-          className="text-center mt-4"
+          className="text-center"
           style={{
             fontSize: "0.75rem",
-            color: "#c8e6c9",
+            color: colors.muted,
+            letterSpacing: "0.4px",
           }}
         >
-          © 2026 Amanah Tani • Solusi Obat & Bibit Pertanian
+          © 2026 Sova Coffee • Crafted with Passion & Aroma
         </div>
       </Container>
     </footer>

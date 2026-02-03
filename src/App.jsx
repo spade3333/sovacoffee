@@ -1,5 +1,6 @@
 import Navigation from "./components/Navbar";
 import Hero from "./components/Hero";
+import Menu from "./components/Menu";
 import About from "./components/About";
 import Product from "./components/Product";
 import MediaSocial from "./components/MediaSocial"; // <-- import baru
@@ -11,32 +12,10 @@ function App() {
     <>
       <Navigation />
       <Hero />
+      <Menu />
       <About />
       <Product />
-
-      {/* Tambahkan MediaSocial di sini */}
-      <section
-        style={{
-          backgroundColor: "#e8f5e9", // hijau muda lembut sesuai tema
-          paddingTop: "3rem",
-          paddingBottom: "3rem",
-        }}
-      >
-        <div className="container text-center">
-          <h2
-            style={{
-              fontFamily: "'Playfair Display', serif",
-              fontWeight: 700,
-              marginBottom: "1.5rem",
-              color: "#1b5e20",
-            }}
-          >
-            Ikuti Kami di Media Sosial
-          </h2>
-          <MediaSocial />
-        </div>
-      </section>
-
+      <MediaSocial />
       <Testimonial />
       <Footer />
     </>
